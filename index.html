@@ -342,7 +342,38 @@
       background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
       padding: 10px 12px; margin-top: 8px;
     }
-    footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: 0.9rem; }
+
+    .social-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding: 0 12px;
+    }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .social-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(13, 32, 74, 0.1);
+    }
+    .social-pill.wa { background: #15803d; color: #fff; border-color: #15803d; }
+    .social-pill.fb { background: #1877f2; color: #fff; border-color: #1877f2; }
+    .social-pill.ig { background: #b88b2a; color: #fff; border-color: #b88b2a; }
+
+    footer { text-align: center; padding: 20px 16px 26px; color: var(--muted); font-size: 0.9rem; }
 
     [class*="netlify-badge"], [id*="netlify-badge"], .powered-by-netlify {
       display: none !important;
@@ -477,11 +508,54 @@
             <option value="الصين">الصين</option>
             <option value="إندونيسيا">إندونيسيا</option>
             <option value="فيتنام">فيتنام</option>
-            <option value="تايلاند">تايلاند</option>
             <option value="بريطانيا">بريطانيا</option>
-            <option value="فنلندا">فنلندا</option>
-            <option value="روسيا">روسيا</option>
             <option value="تركيا">تركيا</option>
+            <option value="روسيا">روسيا</option>
+            <option value="مصر">مصر</option>
+            <option value="السعودية">السعودية</option>
+            <option value="الإمارات">الإمارات</option>
+            <option value="قطر">قطر</option>
+            <option value="الأردن">الأردن</option>
+            <option value="المغرب">المغرب</option>
+            <option value="تونس">تونس</option>
+            <option value="الجزائر">الجزائر</option>
+            <option value="عُمان">عُمان</option>
+            <option value="الكويت">الكويت</option>
+            <option value="البحرين">البحرين</option>
+            <option value="ماليزيا">ماليزيا</option>
+            <option value="تايلاند">تايلاند</option>
+            <option value="اليابان">اليابان</option>
+            <option value="كوريا">كوريا</option>
+            <option value="الهند">الهند</option>
+            <option value="سنغافورة">سنغافورة</option>
+            <option value="تايوان">تايوان</option>
+            <option value="كازاخستان">كازاخستان</option>
+            <option value="أذربيجان">أذربيجان</option>
+            <option value="ألمانيا">ألمانيا</option>
+            <option value="فرنسا">فرنسا</option>
+            <option value="إيطاليا">إيطاليا</option>
+            <option value="إسبانيا">إسبانيا</option>
+            <option value="هولندا">هولندا</option>
+            <option value="السويد">السويد</option>
+            <option value="النرويج">النرويج</option>
+            <option value="فنلندا">فنلندا</option>
+            <option value="الدنمارك">الدنمارك</option>
+            <option value="سويسرا">سويسرا</option>
+            <option value="النمسا">النمسا</option>
+            <option value="بلجيكا">بلجيكا</option>
+            <option value="بولندا">بولندا</option>
+            <option value="المجر">المجر</option>
+            <option value="التشيك">التشيك</option>
+            <option value="البرتغال">البرتغال</option>
+            <option value="اليونان">اليونان</option>
+            <option value="أيرلندا">أيرلندا</option>
+            <option value="رومانيا">رومانيا</option>
+            <option value="أمريكا">أمريكا</option>
+            <option value="كندا">كندا</option>
+            <option value="البرازيل">البرازيل</option>
+            <option value="المكسيك">المكسيك</option>
+            <option value="أستراليا">أستراليا</option>
+            <option value="نيوزيلندا">نيوزيلندا</option>
           </select>
 
           <input id="searchInput" type="text" placeholder="ابحث باسم المنحة أو التخصص أو الجامعة..." oninput="renderScholarships()" />
@@ -490,7 +564,7 @@
         <div class="alert-bar" id="alertBar">
           <span id="alertSummary">جاري فحص مواعيد الإغلاق...</span>
           <button type="button" class="alert-toggle" id="closingSoonToggle" onclick="toggleClosingSoonFilter()">
-            تنبيه الإغلاق (أقل من 10 أيام)
+            تنبيه الإغلاق (10 أيام أو أقل)
           </button>
         </div>
 
@@ -733,6 +807,12 @@
         <button type="button" class="btn-delete" style="margin-top:14px; width:100%;" onclick="logoutAdmin()">قفل وتسجيل الخروج</button>
       </div>
     </div>
+  </div>
+
+  <div class="social-bar" aria-label="روابط التواصل الاجتماعي">
+    <a class="social-pill wa" href="https://wa.me/967782026825" target="_blank" rel="noopener">💬 واتساب</a>
+    <a class="social-pill fb" href="https://www.facebook.com/share/1EFomBAGCi/" target="_blank" rel="noopener">📘 فيسبوك</a>
+    <a class="social-pill ig" href="https://www.instagram.com/0asamtqapool20?jplx=OHVsa3Z4d2tlMw==" target="_blank" rel="noopener">📸 إنستقرام</a>
   </div>
 
   <footer>بصمة قبول طريقك للوصول للتقديم على المنح الدراسية — واتساب: 967782026825+</footer>
@@ -1077,7 +1157,7 @@
       const phase = getScholarshipPhase(item);
       if (phase.state !== "open_closing" || !phase.targetMs) return { isClosingSoon: false, isUrgent: false, days: null };
       const days = Math.ceil((phase.targetMs - Date.now()) / 86400000);
-      if (days < 0 || days >= CLOSING_SOON_DAYS) return { isClosingSoon: false, isUrgent: false, days };
+      if (days < 0 || days > CLOSING_SOON_DAYS) return { isClosingSoon: false, isUrgent: false, days };
       return { isClosingSoon: true, isUrgent: days <= 2, days };
     }
 
@@ -1170,7 +1250,7 @@
 
       const soonCount = all.filter(s => getClosingAlertInfo(s).isClosingSoon).length;
       document.getElementById("alertSummary").textContent =
-        soonCount > 0 ? `⚠️ يوجد ${soonCount} فرصة مفتوحة يتبقى على إغلاقها أقل من 10 أيام.` : "لا توجد فرص مفتوحة يتبقى على إغلاقها أقل من 10 أيام حالياً.";
+        soonCount > 0 ? `⚠️ يوجد ${soonCount} فرصة مفتوحة يتبقى على إغلاقها 10 أيام أو أقل.` : "لا توجد فرص مفتوحة يتبقى على إغلاقها 10 أيام أو أقل حالياً.";
 
       const filtered = sortItemsCurrentOrder(all.filter(item => {
         if (currentPortal === "scholarships" && item.type === "paid") return false;
