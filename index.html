@@ -30,7 +30,7 @@
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Tahoma, sans-serif; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; padding-bottom: 18px; }
 
     .scroll-progress {
       position: fixed; top: 0; right: 0; height: 3px; width: 0%;
@@ -162,11 +162,16 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
       padding: 12px 16px; margin-bottom: 20px; font-size: 0.9rem;
     }
+    .alert-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .alert-toggle {
       background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border);
       padding: 6px 12px; border-radius: 999px; font-weight: 800; cursor: pointer;
     }
     .alert-toggle.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .reset-filters-btn {
+      background: var(--bg); color: var(--navy); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-weight: 700; cursor: pointer;
+    }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
     .card {
@@ -332,6 +337,14 @@
     .social-pill.ig { background: #b88b2a; color: #fff; border-color: #b88b2a; }
 
     footer { text-align: center; padding: 20px 16px 26px; color: var(--muted); font-size: 0.9rem; }
+
+    /* محاولة إخفاء شارات الاستضافة العائمة إن وجدت في DOM */
+    [class*="netlify-badge"],
+    [id*="netlify-badge"],
+    a[href*="netlify.com/?utm_source=github&utm_medium=paid_partner"] {
+      display: none !important;
+      pointer-events: none !important;
+    }
   </style>
 </head>
 <body>
@@ -385,7 +398,7 @@
       <div class="section-banner" id="sectionBanner">
         <div>
           <h2 id="bannerTitle">كل المنح والمقاعد الدراسية</h2>
-          <p id="bannerSub">مرتبة تلقائياً: المفتوحة الآن والأقرب للإغلاق، ثم المنتظرة، ثم المقاعد المخفضة (والمغلقة مخفية عن الزوار).</p>
+          <p id="bannerSub">الأولوية في الأعلى للفرص التي يتبقى على إغلاقها 10 أيام أو أقل، ثم بقية المنح والمقاعد (وعند تعديل الفلاتر تظهر كل النتائج المطابقة).</p>
         </div>
         <span id="itemsCount" class="badge" style="margin:0;"></span>
       </div>
@@ -472,9 +485,12 @@
 
         <div class="alert-bar" id="alertBar">
           <span id="alertSummary">جاري فحص مواعيد الإغلاق...</span>
-          <button type="button" class="alert-toggle" id="closingSoonToggle" onclick="toggleClosingSoonFilter()">
-            تنبيه الإغلاق (10 أيام أو أقل)
-          </button>
+          <div class="alert-actions">
+            <button type="button" class="alert-toggle" id="closingSoonToggle" onclick="toggleClosingSoonFilter()">
+              تنبيه الإغلاق (10 أيام أو أقل)
+            </button>
+            <button type="button" class="reset-filters-btn" onclick="resetAllFilters()">عرض الكل / ضبط الفلاتر</button>
+          </div>
         </div>
 
         <section id="scholarshipsGrid" class="grid"></section>
@@ -996,9 +1012,9 @@
         admissionsSection.style.display = (gate === "all" || gate === "admissions") ? "block" : "none";
 
         const banners = {
-          all: ["كل المنح والمقاعد الدراسية", "مرتبة تلقائياً: المنح الكاملة والجزئية واللغة، ثم المنتظرة، ثم المقاعد المخفضة."],
-          scholarships: ["بوابة المنح الدراسية", "المنح الكاملة والجزئية والمنتظرة للفتح."],
-          seats: ["بوابة المقاعد الدراسية واللغة", "المقاعد المخفضة، برامج اللغة، والعروض المدفوعة."],
+          all: ["كل المنح والمقاعد الدراسية", "الأولوية في الأعلى للفرص التي يتبقى على إغلاقها 10 أيام أو أقل، ثم بقية المنح والمقاعد."],
+          scholarships: ["بوابة المنح الدراسية", "كل المنح الكاملة والجزئية والمنتظرة (الأقرب إغلاقاً أولاً)."],
+          seats: ["بوابة المقاعد الدراسية واللغة", "كل المقاعد المخفضة وبرامج اللغة والعروض المدفوعة (الأقرب إغلاقاً أولاً)."],
           services: ["خدمات بصمة قبول", "تجهيز الملفات، متابعة التقديم، وتدريب المقابلات."],
           admissions: ["قبولاتنا", "نماذج من الطلاب المقبولين عبر بصمة قبول."]
         };
@@ -1041,21 +1057,32 @@
         return { state: "open_no_deadline", targetMs: null, label: "التسجيل مفتوح (مقاعد محدودة)", badge: meta.label, tagClass: meta.tagClass, rank: meta.rank };
       }
 
-      function sortItemsCurrentOrder(items) {
-        return [...items].sort((a, b) => {
-          const pa = getScholarshipPhase(a);
-          const pb = getScholarshipPhase(b);
-          if (pa.rank !== pb.rank) return pa.rank - pb.rank;
-          return (pa.targetMs ?? Number.MAX_SAFE_INTEGER) - (pb.targetMs ?? Number.MAX_SAFE_INTEGER);
-        });
-      }
-
       function getClosingAlertInfo(item) {
         const phase = getScholarshipPhase(item);
         if (phase.state !== "open_closing" || !phase.targetMs) return { isClosingSoon: false, isUrgent: false, days: null };
         const days = Math.ceil((phase.targetMs - Date.now()) / 86400000);
         if (days < 0 || days > CLOSING_SOON_DAYS) return { isClosingSoon: false, isUrgent: false, days };
         return { isClosingSoon: true, isUrgent: days <= 2, days };
+      }
+
+      // الأولوية في الترتيب دائماً للفرص التي يتبقى على إغلاقها <= 10 أيام (الأقرب أولاً)، ثم بقية الفرص
+      function sortItemsByClosingPriority(items) {
+        return [...items].sort((a, b) => {
+          const alertA = getClosingAlertInfo(a);
+          const alertB = getClosingAlertInfo(b);
+          const prioA = alertA.isClosingSoon ? 0 : 1;
+          const prioB = alertB.isClosingSoon ? 0 : 1;
+          if (prioA !== prioB) return prioA - prioB;
+
+          if (alertA.isClosingSoon && alertB.isClosingSoon) {
+            if (alertA.days !== alertB.days) return alertA.days - alertB.days;
+          }
+
+          const pa = getScholarshipPhase(a);
+          const pb = getScholarshipPhase(b);
+          if (pa.rank !== pb.rank) return pa.rank - pb.rank;
+          return (pa.targetMs ?? Number.MAX_SAFE_INTEGER) - (pb.targetMs ?? Number.MAX_SAFE_INTEGER);
+        });
       }
 
       function formatCountdown(item) {
@@ -1122,6 +1149,17 @@
         renderScholarships();
       };
 
+      window.resetAllFilters = function () {
+        onlyClosingSoon = false;
+        document.getElementById("closingSoonToggle").classList.remove("active");
+        document.getElementById("levelFilter").value = "all";
+        document.getElementById("majorFilter").value = "all";
+        document.getElementById("toeflFilter").value = "all";
+        document.getElementById("countryFilter").value = "all";
+        document.getElementById("searchInput").value = "";
+        renderScholarships();
+      };
+
       window.renderScholarships = function () {
         const all = loadStoredItems();
         const levelVal = document.getElementById("levelFilter").value;
@@ -1133,9 +1171,11 @@
         const activePool = isAdmin ? all : all.filter(s => getScholarshipPhase(s).state !== "closed");
         const soonCount = activePool.filter(s => getClosingAlertInfo(s).isClosingSoon).length;
         document.getElementById("alertSummary").textContent =
-          soonCount > 0 ? `⚠️ يوجد ${soonCount} فرصة مفتوحة يتبقى على إغلاقها 10 أيام أو أقل.` : "لا توجد فرص مفتوحة يتبقى على إغلاقها 10 أيام أو أقل حالياً.";
+          soonCount > 0
+            ? `⚠️ الأولوية في الأعلى لـ ${soonCount} فرصة مفتوحة يتبقى على إغلاقها 10 أيام أو أقل (وكل الفرص الأخرى ظاهرة أيضاً).`
+            : "كل الفرص المتاحة ظاهرة؛ لا توجد فرص يتبقى على إغلاقها 10 أيام أو أقل حالياً.";
 
-        const filtered = sortItemsCurrentOrder(all.filter(item => {
+        const filtered = sortItemsByClosingPriority(all.filter(item => {
           const phase = getScholarshipPhase(item);
           const isSeatType = item.type === "paid" || item.type === "language";
           if (!isAdmin && phase.state === "closed") return false;
