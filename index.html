@@ -32,38 +32,6 @@
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; }
 
-    /* دائرة الانتقال والترحيب الجذابة */
-    .orbital-loader {
-      position: fixed; inset: 0; z-index: 2000;
-      background: radial-gradient(circle at center, rgba(13, 32, 74, 0.94), rgba(7, 17, 40, 0.98));
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-      color: #f8f5ec; opacity: 0; visibility: hidden;
-      transition: opacity 0.28s ease, visibility 0.28s ease;
-      backdrop-filter: blur(6px);
-    }
-    .orbital-loader.active { opacity: 1; visibility: visible; }
-    .orbit-ring {
-      width: 78px; height: 78px; border-radius: 50%;
-      border: 3px solid rgba(212, 166, 58, 0.22);
-      border-top-color: var(--accent-bright);
-      border-right-color: #ffffff;
-      animation: spinOrbit 0.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-      position: relative;
-      display: grid; place-items: center;
-      box-shadow: 0 0 28px rgba(212, 166, 58, 0.28);
-    }
-    .orbit-core {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: var(--surface); color: var(--navy);
-      display: grid; place-items: center; font-weight: 900; font-size: 0.72rem;
-      animation: pulseCore 1.2s ease-in-out infinite;
-    }
-    .orbit-label { font-weight: 800; font-size: 0.95rem; letter-spacing: 0.2px; }
-    .orbit-sub { font-size: 0.8rem; color: rgba(248, 245, 236, 0.78); }
-
-    @keyframes spinOrbit { to { transform: rotate(360deg); } }
-    @keyframes pulseCore { 0%, 100% { transform: scale(0.96); } 50% { transform: scale(1.05); } }
-
     .scroll-progress {
       position: fixed; top: 0; right: 0; height: 3px; width: 0%;
       background: linear-gradient(90deg, var(--navy), var(--accent-bright));
@@ -83,13 +51,11 @@
       gap: 10px;
       border-bottom: 1px solid rgba(212, 166, 58, 0.45);
       font-variant-numeric: tabular-nums;
-      transform: translateZ(0);
     }
     .live-clock-dot {
       width: 8px; height: 8px; border-radius: 50%;
       background: #22c55e; display: inline-block;
     }
-    /* نقطة الإدارة البيضاء بجانب النقطة الخضراء */
     .stealth-admin-dot {
       width: 11px;
       height: 11px;
@@ -174,12 +140,6 @@
 
     .container { max-width: 1080px; margin: 0 auto; padding: 22px 16px 44px; }
 
-    .portal-stage { animation: portalEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes portalEnter {
-      from { opacity: 0; transform: translateY(14px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
     .profile-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 14px 18px; margin-bottom: 16px; display: none;
@@ -223,7 +183,6 @@
       background: var(--card); border: 1px solid var(--border);
       border-radius: 18px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
       transition: transform 0.22s ease, box-shadow 0.22s ease;
-      transform: translateZ(0);
     }
     .card:hover { transform: translateY(-4px); box-shadow: 0 14px 26px rgba(13, 32, 74, 0.09); }
     .card.closing-soon { border: 2px solid var(--warn-border); }
@@ -289,7 +248,7 @@
     .service-tab-btn.active { background: var(--navy); color: #f8f5ec; border-color: var(--navy); }
     .service-panel {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px; animation: portalEnter 0.3s ease;
+      border-radius: 16px; padding: 20px;
     }
     .service-panel h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.15rem; }
     .service-panel ul { margin: 10px 0 16px; padding-right: 20px; color: var(--muted); }
@@ -343,9 +302,7 @@
       width: 100%; max-width: 720px; background: var(--surface);
       border: 1.5px solid rgba(184, 139, 42, 0.55); border-radius: 18px;
       padding: 22px; max-height: 90vh; overflow-y: auto;
-      transform: scale(0.96); transition: transform 0.22s ease;
     }
-    .modal-backdrop.open .modal { transform: scale(1); }
     .modal-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
     .close-btn {
       background: var(--bg); color: var(--navy); border: 1px solid var(--border);
@@ -400,23 +357,8 @@
       pointer-events: none !important;
     }
   </style>
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zwfqex8pl8");
-  </script>
 </head>
 <body>
-  <div id="orbitalLoader" class="orbital-loader" aria-hidden="true">
-    <div class="orbit-ring">
-      <div class="orbit-core">بصمة</div>
-    </div>
-    <div id="orbitLabel" class="orbit-label">أهلاً بك في بصمة قبول</div>
-    <div id="orbitSub" class="orbit-sub">جاري فتح البوابة المختارة...</div>
-  </div>
-
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <div class="live-clock-bar" id="liveClockBar" aria-live="off">
@@ -534,49 +476,7 @@
             <option value="روسيا">روسيا</option>
             <option value="مصر">مصر</option>
             <option value="السعودية">السعودية</option>
-            <option value="الإمارات">الإمارات</option>
-            <option value="قطر">قطر</option>
-            <option value="الأردن">الأردن</option>
-            <option value="المغرب">المغرب</option>
-            <option value="تونس">تونس</option>
-            <option value="الجزائر">الجزائر</option>
-            <option value="عُمان">عُمان</option>
-            <option value="الكويت">الكويت</option>
-            <option value="البحرين">البحرين</option>
             <option value="ماليزيا">ماليزيا</option>
-            <option value="تايلاند">تايلاند</option>
-            <option value="اليابان">اليابان</option>
-            <option value="كوريا">كوريا</option>
-            <option value="الهند">الهند</option>
-            <option value="سنغافورة">سنغافورة</option>
-            <option value="تايوان">تايوان</option>
-            <option value="كازاخستان">كازاخستان</option>
-            <option value="أذربيجان">أذربيجان</option>
-            <option value="ألمانيا">ألمانيا</option>
-            <option value="فرنسا">فرنسا</option>
-            <option value="إيطاليا">إيطاليا</option>
-            <option value="إسبانيا">إسبانيا</option>
-            <option value="هولندا">هولندا</option>
-            <option value="السويد">السويد</option>
-            <option value="النرويج">النرويج</option>
-            <option value="فنلندا">فنلندا</option>
-            <option value="الدنمارك">الدنمارك</option>
-            <option value="سويسرا">سويسرا</option>
-            <option value="النمسا">النمسا</option>
-            <option value="بلجيكا">بلجيكا</option>
-            <option value="بولندا">بولندا</option>
-            <option value="المجر">المجر</option>
-            <option value="التشيك">التشيك</option>
-            <option value="البرتغال">البرتغال</option>
-            <option value="اليونان">اليونان</option>
-            <option value="أيرلندا">أيرلندا</option>
-            <option value="رومانيا">رومانيا</option>
-            <option value="أمريكا">أمريكا</option>
-            <option value="كندا">كندا</option>
-            <option value="البرازيل">البرازيل</option>
-            <option value="المكسيك">المكسيك</option>
-            <option value="أستراليا">أستراليا</option>
-            <option value="نيوزيلندا">نيوزيلندا</option>
           </select>
 
           <input id="searchInput" type="text" placeholder="ابحث باسم المنحة أو التخصص أو الجامعة..." oninput="renderScholarships()" />
@@ -658,7 +558,7 @@
       <ul id="modalDocuments"></ul>
       <h4>ملاحظة مهمة</h4>
       <p id="modalNotes" class="meta"></p>
-      <a id="modalWaBtn" class="btn-wa" target="_blank" style="margin-top:14px;">التواصل والحجز عبر واتساب</a>
+      <a id="modalWaBtn" class="btn-wa" target="_blank" rel="noopener" style="margin-top:14px;">التواصل والحجز عبر واتساب</a>
     </div>
   </div>
 
@@ -864,7 +764,6 @@
     let onlyClosingSoon = false;
     let isAdmin = false;
     let activeServiceTab = "files";
-    let loaderTimer = null;
 
     const SERVICE_DETAILS = {
       files: {
@@ -918,30 +817,6 @@
         requirements: ["الدفعة: مارس 2027.", "المؤسسة: كلية (30 مقعداً فقط)."],
         documents: ["جواز سفر", "صورة بخلفية بيضاء", "الشهادة وكشف الدرجات", "الفحص الطبي + خلو سوابق", "سيرة ذاتية + فيديو تعريفي"],
         notes: "للحجز السريع تواصل عبر واتساب: +967782026825"
-      },
-      {
-        id: "china-dongguan-2026",
-        title: "🇨🇳 دراسة اللغة الصينية: دونغقوان – قوانغدونغ (ديسمبر 2026)",
-        country: "الصين", type: "paid", noToefl: true,
-        levels: ["دراسة لغة"], majors: ["اللغة الصينية"],
-        coverage: "الرسوم 599$/فصل (1,198$/سنة) | السكن 299$/فصل (599$/سنة) | التقديم 524$ + عربون 299$",
-        openDate: "2026-12-01", deadline: "2026-12-31T23:59:59",
-        summary: "الموقع: جامعة — مخصص للمقيمين داخل الصين حالياً.",
-        requirements: ["للمقيمين داخل الصين.", "الرسوم: 599$/فصل أو 1,198$/سنة."],
-        documents: ["جواز سفر", "صورة بخلفية بيضاء", "الشهادة وكشف الدرجات", "الفحص الطبي + خلو سوابق + سيرة ذاتية"],
-        notes: "يشترط أن يكون الطالب مقيماً داخل الصين."
-      },
-      {
-        id: "china-changsha-2027",
-        title: "🇨🇳 دراسة اللغة الصينية: تشانغشا – هونان (دفعة فبراير 2027)",
-        country: "الصين", type: "paid", noToefl: true,
-        levels: ["دراسة لغة"], majors: ["اللغة الصينية"],
-        coverage: "الرسوم 2,246$/سنة | السكن 105$/شهر (فردي) أو 75$/شهر (مزدوج) | التقديم 374$",
-        openDate: null, deadline: "2027-02-15T23:59:59",
-        summary: "جامعة مرموقة (الترتيب 29 بالصين) — قبول سريع خلال 15 يوماً.",
-        requirements: ["الدفعة: فبراير 2027.", "الرسوم: 2,246$/سنة."],
-        documents: ["جواز سفر", "صورة بخلفية بيضاء", "الشهادة وكشف الدرجات", "الفحص الطبي + خلو سوابق + سيرة ذاتية"],
-        notes: "القبول يصدر خلال 15 يوماً."
       },
       {
         id: "indonesia-jakarta-2000",
@@ -1047,13 +922,10 @@
     function hideExternalNetlifyBadge() {
       const candidates = document.querySelectorAll("body > div, body > a, body > aside, body > section");
       candidates.forEach((el) => {
-        if (el.closest("main, header, footer, .modal-backdrop, .orbital-loader, .live-clock-bar, .topbar, .social-bar")) return;
+        if (el.closest("main, header, footer, .modal-backdrop, .live-clock-bar, .topbar, .social-bar")) return;
         const txt = (el.textContent || "").trim().toLowerCase();
         if (txt.includes("powered by netlify") || txt.includes("netlify")) {
           el.style.setProperty("display", "none", "important");
-          el.style.setProperty("visibility", "hidden", "important");
-          el.style.setProperty("opacity", "0", "important");
-          el.style.setProperty("pointer-events", "none", "important");
         }
       });
     }
@@ -1071,33 +943,7 @@
       });
     }
 
-    function triggerOrbitalTransition(title, subtitle, duration = 420) {
-      const loader = document.getElementById("orbitalLoader");
-      document.getElementById("orbitLabel").textContent = title || "بصمة قبول";
-      document.getElementById("orbitSub").textContent = subtitle || "جاري الانتقال...";
-      loader.classList.add("active");
-      clearTimeout(loaderTimer);
-      loaderTimer = setTimeout(() => { loader.classList.remove("active"); }, duration);
-    }
-
-    function replayStageAnimation() {
-      const stage = document.getElementById("portalStage");
-      stage.classList.remove("portal-stage");
-      void stage.offsetWidth;
-      stage.classList.add("portal-stage");
-    }
-
     function enterPortal(gate) {
-      const titles = {
-        all: ["بوابة الكل", "عرض المنح والمقاعد والخدمات والقبولات بترتيب حالٍ"],
-        scholarships: ["بوابة المنح الدراسية", "تصفية المنح المفتوحة والمنتظرة"],
-        seats: ["بوابة المقاعد واللغة", "مقاعد الصين المخفضة وجاكرتا"],
-        services: ["بوابة الخدمات", "الملفات، التقديم، والمقابلات"],
-        admissions: ["بوابة قبولاتنا", "سجل الطلاب المقبولين"]
-      };
-      const [label, sub] = titles[gate] || titles.all;
-      triggerOrbitalTransition(label, sub, 360);
-
       currentPortal = gate;
       document.querySelectorAll(".gate-btn[data-gate]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.gate === gate);
@@ -1121,7 +967,7 @@
         subText.textContent = "المنح المفتوحة حالياً والمنح المنتظرة للفتح مرتبة حسب الأولوية.";
       } else if (gate === "seats") {
         title.textContent = "بوابة المقاعد الدراسية المخفضة واللغة الصينية";
-        subText.textContent = "مقاعد الصين (تانغشان، دونغقوان، تشانغشا) ومقعد جاكرتا الشامل (2,000$).";
+        subText.textContent = "مقاعد الصين ومقعد جاكرتا الشامل (2,000$).";
       } else if (gate === "services") {
         title.textContent = "خدمات بصمة قبول";
         subText.textContent = "تجهيز الملفات، متابعة التقديم، وتدريب المقابلات.";
@@ -1130,7 +976,6 @@
         subText.textContent = "نماذج من الطلاب المقبولين عبر بصمة قبول.";
       }
 
-      replayStageAnimation();
       if (gate !== "services" && gate !== "admissions") { renderScholarships(); }
       document.getElementById("sectionBanner").scrollIntoView({ behavior: "smooth" });
     }
@@ -1142,9 +987,6 @@
       if (selectedMajor === "الهندسة") {
         return majors.some(m => MAJOR_GROUPS["الهندسة"].includes(m) || m.includes("هندسة") || m.includes("ميكاترونكس"));
       }
-      if (MAJOR_GROUPS["الهندسة"].includes(selectedMajor) && majors.includes("الهندسة")) return true;
-      if (MAJOR_GROUPS["الطب والعلوم الصحية"].includes(selectedMajor) && majors.includes("الطب والعلوم الصحية")) return true;
-      if (MAJOR_GROUPS["الحوسبة والذكاء الاصطناعي"].includes(selectedMajor) && majors.includes("علوم الحاسوب")) return true;
       return false;
     }
 
@@ -1178,9 +1020,7 @@
         const pa = getScholarshipPhase(a);
         const pb = getScholarshipPhase(b);
         if (pa.rank !== pb.rank) return pa.rank - pb.rank;
-        const ta = pa.targetMs ?? Number.MAX_SAFE_INTEGER;
-        const tb = pb.targetMs ?? Number.MAX_SAFE_INTEGER;
-        return ta - tb;
+        return (pa.targetMs ?? Number.MAX_SAFE_INTEGER) - (pb.targetMs ?? Number.MAX_SAFE_INTEGER);
       });
     }
 
@@ -1220,19 +1060,10 @@
         img.onload = () => { img.style.display = "block"; fallback.style.display = "none"; };
         return;
       }
-      const candidates = ["logo.jpg", "./logo.jpg", "logo.jpeg", "logo.png", "logo.webp"];
-      let idx = 0;
-      function tryNext() {
-        if (idx >= candidates.length) {
-          img.style.display = "none";
-          fallback.style.display = "block";
-          return;
-        }
-        img.src = candidates[idx++];
-      }
-      img.onerror = tryNext;
-      img.onload = () => { img.style.display = "block"; fallback.style.display = "none"; };
-      tryNext();
+      img.onerror = () => {
+        img.style.display = "none";
+        fallback.style.display = "block";
+      };
     }
 
     function handleLogoUpload(e) {
@@ -1289,7 +1120,7 @@
         if (!isAdmin && phase.state === "closed") return false;
         if (currentPortal === "scholarships" && item.type === "paid") return false;
         if (currentPortal === "seats" && item.type !== "paid") return false;
-        if (levelVal !== "all" && !item.levels.includes(levelVal)) return false;
+        if (levelVal !== "all" && !(item.levels || []).includes(levelVal)) return false;
         if (!matchesMajorFilter(item.majors, majorVal)) return false;
         if (toeflVal === "no-toefl" && !item.noToefl) return false;
         if (countryVal !== "all" && item.country !== countryVal) return false;
@@ -1333,7 +1164,7 @@
                 ${item.noToefl ? `<span class="tag no-toefl">بدون TOEFL</span>` : ""}
               </div>
               <h3>${item.title}</h3>
-              <p class="meta"><strong>الدولة:</strong> ${item.country} | <strong>المراحل:</strong> ${item.levels.join("، ")}</p>
+              <p class="meta"><strong>الدولة:</strong> ${item.country} | <strong>المراحل:</strong> ${(item.levels || []).join("، ")}</p>
               <p class="meta"><strong>التمويل/التكاليف:</strong> ${item.coverage}</p>
               <div class="majors-preview"><strong>التخصصات المتاحة:</strong> ${majorsList}</div>
               <div class="countdown ${countdownClass}" data-id="${item.id}">${formatCountdown(item)}</div>
@@ -1341,7 +1172,7 @@
             <div>
               <div class="actions">
                 <button class="btn-details" onclick="openDetails('${item.id}')">التفاصيل</button>
-                <a class="btn-wa ${btnClass}" target="_blank" href="${buildWhatsappUrl(item)}">واتساب</a>
+                <a class="btn-wa ${btnClass}" target="_blank" rel="noopener" href="${buildWhatsappUrl(item)}">واتساب</a>
               </div>
               ${adminActions}
             </div>
@@ -1363,7 +1194,7 @@
         <p class="meta">${data.summary}</p>
         <ul>${data.points.map(p => `<li>${p}</li>`).join("")}</ul>
         <div class="service-cta-row">
-          <a class="offer-link accent" target="_blank" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(data.waText)}">التواصل بخصوص ${data.title}</a>
+          <a class="offer-link accent" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(data.waText)}">التواصل بخصوص ${data.title}</a>
         </div>
       `;
     }
@@ -1387,7 +1218,7 @@
       const list = loadAdmissions();
       const cardsHtml = list.map(item => `
         <div class="admission-card">
-          ${item.image ? `<img class="admission-img" src="${item.image}" alt="${item.student}" onclick="openImageLightbox('${item.image}', '${item.student.replace(/'/g, "\\'")}')" onerror="this.style.display='none'" />` : ""}
+          ${item.image ? `<img class="admission-img" src="${item.image}" alt="${item.student}" onclick="openImageLightbox('${item.image}', '${String(item.student).replace(/'/g, "\\'")}')" onerror="this.style.display='none'" />` : ""}
           <strong>${item.student}</strong>
           <div class="admission-meta">
             <div>الدولة: ${item.country}</div>
@@ -1434,7 +1265,6 @@
     }
 
     function openAdmissionsModal() {
-      triggerOrbitalTransition("قبولاتنا", "فتح سجل الطلاب المقبولين...", 320);
       renderAdmissions();
       document.getElementById("admissionsModal").classList.add("open");
     }
@@ -1442,7 +1272,6 @@
     function openDetails(id) {
       const item = loadStoredItems().find(s => s.id === id);
       if (!item) return;
-      triggerOrbitalTransition("تفاصيل الفرصة", item.title, 320);
       const phase = getScholarshipPhase(item);
       document.getElementById("modalTag").className = `tag ${phase.tagClass}`;
       document.getElementById("modalTag").textContent = phase.badge;
@@ -1633,7 +1462,6 @@
       document.getElementById("scrollProgress").style.width = `${pct}%`;
     });
 
-    triggerOrbitalTransition("أهلاً بك في بصمة قبول", "تجهيز المنح والخدمات...", 520);
     initLogo();
     renderProfile();
     switchServiceTab("files");
@@ -1648,12 +1476,7 @@
     setInterval(() => {
       updateDeviceClock();
       updateCountdownsOnly();
-      hideExternalNetlifyBadge();
     }, 1000);
   </script>
-
-  <!-- GoatCounter Analytics -->
-  <script data-goatcounter="https://basmaqabol.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
