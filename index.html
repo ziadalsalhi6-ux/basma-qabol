@@ -368,32 +368,40 @@
 
     footer { text-align: center; padding: 20px 16px 26px; color: var(--muted); font-size: 0.9rem; }
 
-    /* نقطة إدارة مخفية صغيرة جداً في أسفل اليسار */
+    /* نقطة إدارة أوضح قليلاً في أسفل اليسار */
     .stealth-admin-dot {
       position: fixed;
-      left: 10px;
-      bottom: 10px;
-      width: 9px;
-      height: 9px;
+      left: 14px;
+      bottom: 14px;
+      width: 16px;
+      height: 16px;
       padding: 0;
       border-radius: 50%;
-      border: none;
-      background: rgba(184, 139, 42, 0.22);
+      border: 2px solid var(--navy);
+      background: var(--accent-bright);
+      box-shadow: 0 0 0 3px rgba(184, 139, 42, 0.25);
       cursor: pointer;
       z-index: 900;
-      opacity: 0.35;
-      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+      opacity: 0.85;
+      transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
     .stealth-admin-dot:hover,
     .stealth-admin-dot:focus-visible {
-      opacity: 0.9;
-      transform: scale(1.35);
-      background: var(--accent-bright);
+      opacity: 1;
+      transform: scale(1.2);
+      box-shadow: 0 0 0 5px rgba(212, 166, 58, 0.35);
       outline: none;
     }
 
-    [class*="netlify-badge"], [id*="netlify-badge"], .powered-by-netlify {
+    [class*="netlify"],
+    [id*="netlify"],
+    a[href*="netlify.com"],
+    iframe[src*="netlify"],
+    .powered-by-netlify {
       display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
   </style>
   <script type="text/javascript">
@@ -462,7 +470,7 @@
       <div class="section-banner" id="sectionBanner">
         <div>
           <h2 id="bannerTitle">كل المنح والمقاعد الدراسية</h2>
-          <p id="bannerSub">مرتبة تلقائياً: المفتوحة الآن والأقرب للإغلاق، ثم المنتظرة، ثم المقاعد المخفضة، ثم المغلقة.</p>
+          <p id="bannerSub">مرتبة تلقائياً: المفتوحة الآن والأقرب للإغلاق، ثم المنتظرة، ثم المقاعد المخفضة (والمغلقة مخفية عن الزوار).</p>
         </div>
         <span id="itemsCount" class="badge" style="margin:0;"></span>
       </div>
@@ -829,7 +837,7 @@
 
   <footer>بصمة قبول طريقك للوصول للتقديم على المنح الدراسية — واتساب: 967782026825+</footer>
 
-  <button type="button" class="stealth-admin-dot" aria-label="بصمة قبول" title="بصمة قبول" onclick="openAdminModal()"></button>
+  <button type="button" class="stealth-admin-dot" aria-label="لوحة الإدارة" title="لوحة الإدارة" onclick="openAdminModal()"></button>
 
   <script>
     const WHATSAPP = "967782026825";
@@ -1098,7 +1106,7 @@
 
       if (gate === "all") {
         title.textContent = "كل المنح والمقاعد الدراسية";
-        subText.textContent = "مرتبة تلقائياً: المفتوحة الآن والأقرب للإغلاق، ثم المنتظرة، ثم المقاعد المخفضة، ثم المغلقة.";
+        subText.textContent = "مرتبة تلقائياً: المفتوحة الآن والأقرب للإغلاق، ثم المنتظرة، ثم المقاعد المخفضة (والمغلقة مخفية عن الزوار).";
       } else if (gate === "scholarships") {
         title.textContent = "بوابة المنح الدراسية";
         subText.textContent = "المنح المفتوحة حالياً والمنح المنتظرة للفتح مرتبة حسب الأولوية.";
@@ -1262,11 +1270,14 @@
       const countryVal = document.getElementById("countryFilter").value;
       const searchVal = document.getElementById("searchInput").value.trim().toLowerCase();
 
-      const soonCount = all.filter(s => getClosingAlertInfo(s).isClosingSoon).length;
+      const activePool = isAdmin ? all : all.filter(s => getScholarshipPhase(s).state !== "closed");
+      const soonCount = activePool.filter(s => getClosingAlertInfo(s).isClosingSoon).length;
       document.getElementById("alertSummary").textContent =
         soonCount > 0 ? `⚠️ يوجد ${soonCount} فرصة مفتوحة يتبقى على إغلاقها 10 أيام أو أقل.` : "لا توجد فرص مفتوحة يتبقى على إغلاقها 10 أيام أو أقل حالياً.";
 
       const filtered = sortItemsCurrentOrder(all.filter(item => {
+        const phase = getScholarshipPhase(item);
+        if (!isAdmin && phase.state === "closed") return false;
         if (currentPortal === "scholarships" && item.type === "paid") return false;
         if (currentPortal === "seats" && item.type !== "paid") return false;
         if (levelVal !== "all" && !item.levels.includes(levelVal)) return false;
