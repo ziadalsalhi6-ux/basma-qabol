@@ -89,6 +89,27 @@
       width: 8px; height: 8px; border-radius: 50%;
       background: #22c55e; display: inline-block;
     }
+    /* نقطة الإدارة البيضاء بجانب النقطة الخضراء */
+    .stealth-admin-dot {
+      width: 11px;
+      height: 11px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      background: #ffffff;
+      cursor: pointer;
+      display: inline-block;
+      flex: 0 0 auto;
+      opacity: 0.92;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .stealth-admin-dot:hover,
+    .stealth-admin-dot:focus-visible {
+      opacity: 1;
+      transform: scale(1.25);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28);
+      outline: none;
+    }
 
     .topbar {
       background: linear-gradient(90deg, var(--navy), #18326e, var(--navy));
@@ -368,31 +389,6 @@
 
     footer { text-align: center; padding: 20px 16px 26px; color: var(--muted); font-size: 0.9rem; }
 
-    /* نقطة إدارة أوضح قليلاً في أسفل اليسار */
-    .stealth-admin-dot {
-      position: fixed;
-      left: 14px;
-      bottom: 14px;
-      width: 16px;
-      height: 16px;
-      padding: 0;
-      border-radius: 50%;
-      border: 2px solid var(--navy);
-      background: var(--accent-bright);
-      box-shadow: 0 0 0 3px rgba(184, 139, 42, 0.25);
-      cursor: pointer;
-      z-index: 900;
-      opacity: 0.85;
-      transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .stealth-admin-dot:hover,
-    .stealth-admin-dot:focus-visible {
-      opacity: 1;
-      transform: scale(1.2);
-      box-shadow: 0 0 0 5px rgba(212, 166, 58, 0.35);
-      outline: none;
-    }
-
     [class*="netlify"],
     [id*="netlify"],
     a[href*="netlify.com"],
@@ -425,6 +421,7 @@
 
   <div class="live-clock-bar" id="liveClockBar" aria-live="off">
     <span class="live-clock-dot"></span>
+    <button type="button" class="stealth-admin-dot" aria-label="لوحة الإدارة" title="لوحة الإدارة" onclick="openAdminModal()"></button>
     <span id="liveDateText">جاري قراءة التاريخ...</span>
     <span>|</span>
     <span id="liveTimeText">--:--:--</span>
@@ -837,8 +834,6 @@
 
   <footer>بصمة قبول طريقك للوصول للتقديم على المنح الدراسية — واتساب: 967782026825+</footer>
 
-  <button type="button" class="stealth-admin-dot" aria-label="لوحة الإدارة" title="لوحة الإدارة" onclick="openAdminModal()"></button>
-
   <script>
     const WHATSAPP = "967782026825";
     const ADMIN_PIN = "782026825";
@@ -1048,6 +1043,20 @@
         notes: "الفتح: 1 يناير 2027 | الإغلاق: 31 يوليو 2027."
       }
     ];
+
+    function hideExternalNetlifyBadge() {
+      const candidates = document.querySelectorAll("body > div, body > a, body > aside, body > section");
+      candidates.forEach((el) => {
+        if (el.closest("main, header, footer, .modal-backdrop, .orbital-loader, .live-clock-bar, .topbar, .social-bar")) return;
+        const txt = (el.textContent || "").trim().toLowerCase();
+        if (txt.includes("powered by netlify") || txt.includes("netlify")) {
+          el.style.setProperty("display", "none", "important");
+          el.style.setProperty("visibility", "hidden", "important");
+          el.style.setProperty("opacity", "0", "important");
+          el.style.setProperty("pointer-events", "none", "important");
+        }
+      });
+    }
 
     function updateDeviceClock() {
       const now = new Date();
@@ -1631,9 +1640,15 @@
     renderAdmissions();
     renderScholarships();
     updateDeviceClock();
+    hideExternalNetlifyBadge();
+
+    const netlifyObserver = new MutationObserver(() => hideExternalNetlifyBadge());
+    netlifyObserver.observe(document.body, { childList: true, subtree: false });
+
     setInterval(() => {
       updateDeviceClock();
       updateCountdownsOnly();
+      hideExternalNetlifyBadge();
     }, 1000);
   </script>
 
