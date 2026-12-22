@@ -183,6 +183,8 @@
       border-radius: 999px; font-weight: 800; margin-bottom: 8px; margin-left: 5px;
     }
     .free { background: var(--green-soft); color: var(--green); border: 1px solid rgba(21, 128, 61, 0.28); }
+    .partial { background: rgba(14, 116, 144, 0.12); color: #0e7490; border: 1px solid rgba(14, 116, 144, 0.3); }
+    .language { background: rgba(109, 40, 217, 0.12); color: #6d28d9; border: 1px solid rgba(109, 40, 217, 0.3); }
     .pending { background: var(--pending-soft); color: var(--pending); border: 1px solid rgba(3, 105, 161, 0.28); }
     .paid { background: var(--accent-soft); color: #8f6512; border: 1px solid rgba(184, 139, 42, 0.4); }
     .no-toefl { background: rgba(13, 32, 74, 0.08); color: var(--navy); border: 1px solid rgba(13, 32, 74, 0.2); }
@@ -191,6 +193,11 @@
 
     .card h3 { margin: 0 0 8px; font-size: 1.1rem; color: var(--navy); }
     .meta { color: var(--muted); font-size: 0.9rem; margin: 4px 0; }
+    .price-box {
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      background: rgba(184, 139, 42, 0.09); border: 1px solid rgba(184, 139, 42, 0.3);
+      color: var(--navy); font-size: 0.85rem; font-weight: 700;
+    }
     .majors-preview { color: var(--navy); font-size: 0.84rem; background: var(--bg); border: 1px solid var(--border); padding: 7px 10px; border-radius: 10px; margin-top: 6px; }
     .countdown {
       margin: 12px 0; padding: 8px 12px; border-radius: 10px;
@@ -276,9 +283,14 @@
     }
     .admin-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
-    .form-field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; color: var(--navy); }
-    .checks-row { display: flex; flex-wrap: wrap; gap: 12px; background: var(--bg); padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
+    .form-section-box {
+      margin-top: 12px; padding: 12px; border-radius: 12px;
+      background: var(--bg); border: 1px solid var(--border);
+    }
+    .form-section-title { font-size: 0.88rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 8px; }
+    .form-field label { display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 4px; color: var(--navy); }
+    .checks-row { display: flex; flex-wrap: wrap; gap: 12px; background: var(--surface); padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
     .checks-row label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 700; cursor: pointer; }
     .checks-row input[type="checkbox"] { width: auto; }
 
@@ -289,7 +301,7 @@
     }
     .modal-backdrop.open { opacity: 1; visibility: visible; }
     .modal {
-      width: 100%; max-width: 720px; background: var(--surface);
+      width: 100%; max-width: 760px; background: var(--surface);
       border: 1.5px solid rgba(184, 139, 42, 0.55); border-radius: 18px;
       padding: 22px; max-height: 90vh; overflow-y: auto;
     }
@@ -346,7 +358,7 @@
       </div>
       <h1>بصمة قبول <span>طريقك للوصول للتقديم على المنح الدراسية</span></h1>
     </div>
-    <p>تصفح المنح الدراسية، المقاعد الدراسية المخفضة، وبرامج دراسة اللغة الصينية مع ربط مباشر بواتساب.</p>
+    <p>تصفح المنح الدراسية، المقاعد الدراسية المخفضة، وبرامج دراسة اللغة مع ربط مباشر بواتساب.</p>
 
     <div class="stats">
       <div class="stat"><strong>خدمات الملفات:</strong> تجهيز ومراجعة احترافية</div>
@@ -434,13 +446,25 @@
             <option value="all">كل الدول</option>
             <option value="الصين">الصين</option>
             <option value="إندونيسيا">إندونيسيا</option>
-            <option value="فيتنام">فيتنام</option>
-            <option value="بريطانيا">بريطانيا</option>
+            <option value="ماليزيا">ماليزيا</option>
             <option value="تركيا">تركيا</option>
             <option value="روسيا">روسيا</option>
-            <option value="مصر">مصر</option>
             <option value="السعودية">السعودية</option>
-            <option value="ماليزيا">ماليزيا</option>
+            <option value="مصر">مصر</option>
+            <option value="فيتنام">فيتنام</option>
+            <option value="بريطانيا">بريطانيا</option>
+            <option value="الإمارات">الإمارات</option>
+            <option value="قطر">قطر</option>
+            <option value="الأردن">الأردن</option>
+            <option value="فرنسا">فرنسا</option>
+            <option value="ألمانيا">ألمانيا</option>
+            <option value="كندا">كندا</option>
+            <option value="الولايات المتحدة">الولايات المتحدة</option>
+            <option value="أستراليا">أستراليا</option>
+            <option value="اليابان">اليابان</option>
+            <option value="كوريا الجنوبية">كوريا الجنوبية</option>
+            <option value="الهند">الهند</option>
+            <option value="باكستان">باكستان</option>
           </select>
 
           <input id="searchInput" type="text" placeholder="ابحث باسم المنحة أو التخصص أو الجامعة..." oninput="renderScholarships()" />
@@ -513,6 +537,7 @@
         <button class="close-btn" onclick="closeModal('detailsModal')">×</button>
       </div>
       <p id="modalSummary" class="meta"></p>
+      <p class="meta" id="modalPriceSummary"></p>
       <p class="meta" id="modalDates"></p>
       <h4>التخصصات المتاحة / المفتوحة</h4>
       <ul id="modalMajors"></ul>
@@ -541,7 +566,7 @@
 
       <div id="adminPanelView" style="display:none;">
         <div class="admin-tabs">
-          <button type="button" class="admin-tab active" data-atab="add" onclick="switchAdminTab('add')">1. إضافة / تعديل منحة أو مقعد</button>
+          <button type="button" class="admin-tab active" data-atab="add" onclick="switchAdminTab('add')">1. إضافة / تعديل فرصة أو مقعد</button>
           <button type="button" class="admin-tab" data-atab="profile" onclick="switchAdminTab('profile')">2. مواصفاتي</button>
           <button type="button" class="admin-tab" data-atab="media" onclick="switchAdminTab('media')">3. الشعار والنسخ الاحتياطي</button>
           <button type="button" class="admin-tab" data-atab="admissions" onclick="switchAdminTab('admissions')">4. قبولاتنا</button>
@@ -549,34 +574,109 @@
 
         <form id="addItemForm" onsubmit="saveItemForm(event)">
           <input type="hidden" id="fEditId" value="" />
-          <div class="form-grid">
-            <div class="form-field">
-              <label>اسم المنحة / المقعد *</label>
-              <input id="fTitle" required placeholder="مثال: منحة الحكومة التركية" />
+
+          <div class="form-section-box">
+            <div class="form-section-title">البيانات الأساسية ونوع الفرصة</div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label>اسم المنحة / المقعد / البرنامج *</label>
+                <input id="fTitle" required placeholder="مثال: مقعد بكالوريوس أو منحة..." />
+              </div>
+
+              <div class="form-field">
+                <label>ماذا تريد أن تضيف؟ *</label>
+                <select id="fType" onchange="syncPricingHints()">
+                  <option value="free">منحة كاملة (ممولة بالكامل)</option>
+                  <option value="partial">منحة جزئية (إعفاء جزئي / دعم)</option>
+                  <option value="paid">مقعد مخفض / مدفوع الرسوم</option>
+                  <option value="language">دراسة لغة (معهد / برنامج لغة)</option>
+                  <option value="pending">بانتظار الفتح / قيد الإعلان</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label>الدولة *</label>
+                <select id="fCountry" required onchange="toggleCustomCountry()">
+                  <option value="الصين">الصين</option>
+                  <option value="إندونيسيا">إندونيسيا</option>
+                  <option value="ماليزيا">ماليزيا</option>
+                  <option value="تركيا">تركيا</option>
+                  <option value="روسيا">روسيا</option>
+                  <option value="السعودية">السعودية</option>
+                  <option value="مصر">مصر</option>
+                  <option value="فيتنام">فيتنام</option>
+                  <option value="بريطانيا">بريطانيا</option>
+                  <option value="الإمارات">الإمارات</option>
+                  <option value="قطر">قطر</option>
+                  <option value="الأردن">الأردن</option>
+                  <option value="فرنسا">فرنسا</option>
+                  <option value="ألمانيا">ألمانيا</option>
+                  <option value="كندا">كندا</option>
+                  <option value="الولايات المتحدة">الولايات المتحدة</option>
+                  <option value="أستراليا">أستراليا</option>
+                  <option value="اليابان">اليابان</option>
+                  <option value="كوريا الجنوبية">كوريا الجنوبية</option>
+                  <option value="الهند">الهند</option>
+                  <option value="باكستان">باكستان</option>
+                  <option value="OTHER">دولة أخرى (اكتبها يدوياً)</option>
+                </select>
+              </div>
+
+              <div class="form-field" id="customCountryField" style="display:none;">
+                <label>اسم الدولة اليدوي *</label>
+                <input id="fCountryCustom" placeholder="اكتب اسم الدولة" />
+              </div>
+
+              <div class="form-field">
+                <label>متى تفتح؟ (اختياري)</label>
+                <input id="fOpenDate" type="date" />
+              </div>
+
+              <div class="form-field">
+                <label>متى تغلق؟ (اختياري)</label>
+                <input id="fCloseDate" type="date" />
+              </div>
             </div>
-            <div class="form-field">
-              <label>الدولة *</label>
-              <input id="fCountry" required placeholder="تركيا / الصين / إندونيسيا" />
-            </div>
-            <div class="form-field">
-              <label>التمويل / النوع *</label>
-              <select id="fType">
-                <option value="free">ممولة بالكامل (منحة مفتوحة)</option>
-                <option value="pending">ممولة / بانتظار الفتح</option>
-                <option value="paid">مقعد مخفض / مدفوع الرسوم</option>
-              </select>
-            </div>
-            <div class="form-field">
-              <label>تفاصيل التمويل أو التكاليف *</label>
-              <input id="fCoverage" required placeholder="مثال: تغطي الرسوم + السكن + راتب شهري" />
-            </div>
-            <div class="form-field">
-              <label>متى تفتح؟ (اختياري)</label>
-              <input id="fOpenDate" type="date" />
-            </div>
-            <div class="form-field">
-              <label>متى تغلق؟ (اختياري)</label>
-              <input id="fCloseDate" type="date" />
+          </div>
+
+          <div class="form-section-box" id="pricingSectionBox">
+            <div class="form-section-title">الأسعار والتكاليف والسفر</div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label>العملة</label>
+                <select id="fCurrency">
+                  <option value="$">دولار أمريكي ($)</option>
+                  <option value="ر.س">ريال سعودي (ر.س)</option>
+                  <option value="ر.ي">ريال يمني (ر.ي)</option>
+                  <option value="€">يورو (€)</option>
+                  <option value="£">جنيه إسترليني (£)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>سعر المقعد / الرسوم الدراسية</label>
+                <input id="fSeatPrice" type="number" min="0" step="any" placeholder="مثال: 2000 أو 0" />
+              </div>
+              <div class="form-field">
+                <label>رسوم التقديم / الخدمة (اختياري)</label>
+                <input id="fServiceFee" type="number" min="0" step="any" placeholder="مثال: 100 أو 0" />
+              </div>
+              <div class="form-field">
+                <label>تكلفة السكن / المعيشة (اختياري)</label>
+                <input id="fHousingCost" placeholder="مثال: 539/سنة أو مشمول" />
+              </div>
+              <div class="form-field">
+                <label>شامل السفر والتأشيرة؟</label>
+                <select id="fTravelIncluded">
+                  <option value="غير محدد">غير محدد</option>
+                  <option value="شامل السفر والتأشيرة">نعم — شامل السفر والتأشيرة</option>
+                  <option value="شامل التأشيرة فقط">التأشيرة فقط (التذكرة على الطالب)</option>
+                  <option value="غير شامل السفر">لا — السفر والتأشيرة على الطالب</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>وصف مختصر للتمويل / التكاليف *</label>
+                <input id="fCoverage" required placeholder="مثال: تغطي الرسوم + السكن أو مقعد شامل" />
+              </div>
             </div>
           </div>
 
@@ -615,7 +715,7 @@
             <textarea id="fReqs" rows="2" placeholder="اكتب الشروط الأساسية..."></textarea>
           </div>
 
-          <button type="submit" id="submitItemBtn" class="btn-wa" style="width:100%; margin-top:14px;">+ حفظ ونشر المنحة / المقعد</button>
+          <button type="submit" id="submitItemBtn" class="btn-wa" style="width:100%; margin-top:14px;">+ حفظ ونشر الفرصة / المقعد</button>
         </form>
 
         <div id="adminProfileTab" style="display:none; margin-top:10px;">
@@ -702,11 +802,19 @@
     (function () {
       const WHATSAPP = "967782026825";
       const ADMIN_PIN = "782026825";
-      const STORAGE_KEY = "basma_qabol_items_v4";
+      const STORAGE_KEY = "basma_qabol_items_v5";
       const PROFILE_KEY = "basma_qabol_profile_v1";
       const LOGO_KEY = "basma_qabol_custom_logo";
       const ADMISSIONS_KEY = "basma_qabol_admissions_v2";
       const CLOSING_SOON_DAYS = 10;
+
+      const TYPE_META = {
+        free: { label: "منحة كاملة", tagClass: "free", rank: 1, isSeat: false },
+        partial: { label: "منحة جزئية", tagClass: "partial", rank: 2, isSeat: false },
+        language: { label: "دراسة لغة", tagClass: "language", rank: 3, isSeat: true },
+        pending: { label: "بانتظار الفتح", tagClass: "pending", rank: 4, isSeat: false },
+        paid: { label: "مقعد مخفض / مدفوع", tagClass: "paid", rank: 5, isSeat: true }
+      };
 
       const MAJOR_GROUPS = {
         "الهندسة": [
@@ -769,7 +877,8 @@
         {
           id: "china-tangshan-2027",
           title: "🇨🇳 دراسة اللغة الصينية: تانغشان – خبي (دفعة مارس 2027)",
-          country: "الصين", type: "paid", noToefl: true,
+          country: "الصين", type: "language", noToefl: true,
+          currency: "$", seatPrice: 749, serviceFee: 524, housingCost: "539/سنة", travelIncluded: "غير شامل السفر",
           levels: ["دراسة لغة"], majors: ["اللغة الصينية"],
           coverage: "الرسوم 749$/سنة | السكن 539$/سنة | التقديم والخدمة 524$ (مرة واحدة)",
           openDate: null, deadline: "2027-03-01T23:59:59",
@@ -782,11 +891,9 @@
           id: "indonesia-jakarta-2000",
           title: "🎓 مقعد شامل في العاصمة جاكرتا – إندونيسيا (بالإنجليزي)",
           country: "إندونيسيا", type: "paid", noToefl: true,
+          currency: "$", seatPrice: 2000, serviceFee: 0, housingCost: "مشمول", travelIncluded: "شامل السفر والتأشيرة",
           levels: ["بكالوريوس"],
-          majors: [
-            "هندسة كهربائية", "هندسة ميكانيكية", "ميكاترونكس", "هندسة صناعية",
-            "علوم الحاسوب", "تكنولوجيا المعلومات", "إدارة الأعمال", "المحاسبة والمالية", "القانون"
-          ],
+          majors: ["هندسة كهربائية", "هندسة ميكانيكية", "ميكاترونكس", "هندسة صناعية", "علوم الحاسوب", "تكنولوجيا المعلومات", "إدارة الأعمال", "المحاسبة والمالية", "القانون"],
           coverage: "2,000$ فقط شاملة: منحة + سكن + وجبة غداء يومية + تذكرة طيران + فيزا السنة الأولى",
           openDate: null, deadline: null,
           summary: "مقاعد محدودة جداً (حوالي 10 مقاعد فقط) في قلب جاكرتا بالإنجليزية.",
@@ -798,12 +905,10 @@
           id: "nusa-putra",
           title: "منحة جامعة نوسابوترا (Nusa Putra)",
           country: "إندونيسيا", type: "free", noToefl: false,
+          currency: "$", seatPrice: 0, serviceFee: 0, housingCost: "غير محدد", travelIncluded: "غير محدد",
           levels: ["بكالوريوس"],
-          majors: [
-            "هندسة كهربائية", "هندسة ميكانيكية", "ميكاترونكس", "هندسة مدنية",
-            "علوم الحاسوب", "الذكاء الاصطناعي", "تكنولوجيا المعلومات"
-          ],
-          coverage: "منحة / دعم دراسي (مفتوحة حالياً)",
+          majors: ["هندسة كهربائية", "هندسة ميكانيكية", "ميكاترونكس", "هندسة مدنية", "علوم الحاسوب", "الذكاء الاصطناعي", "تكنولوجيا المعلومات"],
+          coverage: "منحة كاملة / دعم دراسي (مفتوحة حالياً)",
           openDate: null, deadline: "2026-12-31T23:59:59",
           summary: "مفتوحة حالياً للتقديم وتغلق بتاريخ 31/12/2026.",
           requirements: ["استيفاء الشهادة المطلوبة للمرحلة الجامعية."],
@@ -811,71 +916,18 @@
           notes: "الموعد النهائي للإغلاق: 31 ديسمبر 2026."
         },
         {
-          id: "umy-indonesia",
-          title: "منحة المحمدية يوجاكارتا (UMY)",
-          country: "إندونيسيا", type: "free", noToefl: false,
-          levels: ["بكالوريوس", "ماجستير"],
-          majors: [
-            "هندسة كهربائية", "هندسة ميكانيكية", "هندسة مدنية",
-            "علوم الحاسوب", "تكنولوجيا المعلومات", "إدارة الأعمال", "القانون",
-            "طب بشري", "تمريض", "طب أسنان"
-          ],
-          coverage: "منحة دراسية في إندونيسيا (مفتوحة حالياً)",
-          openDate: null, deadline: "2026-12-31T23:59:59",
-          summary: "تغلق بتاريخ 31/12/2026.",
-          requirements: ["استيفاء الحد الأدنى للمعدل."],
-          documents: ["جواز السفر", "الشهادة وكشف الدرجات", "السيرة الذاتية"],
-          notes: "الموعد النهائي للإغلاق: 31 ديسمبر 2026."
-        },
-        {
-          id: "telkom-uni",
-          title: "منحة جامعة تيلكوم (Telkom University)",
-          country: "إندونيسيا", type: "free", noToefl: false,
-          levels: ["بكالوريوس", "ماجستير"],
-          majors: [
-            "هندسة كهربائية", "ميكاترونكس", "هندسة اتصالات وإلكترونيات", "هندسة صناعية",
-            "علوم الحاسوب", "الذكاء الاصطناعي", "تكنولوجيا المعلومات", "الأمن السيبراني", "علوم البيانات",
-            "إدارة الأعمال"
-          ],
-          coverage: "منحة / دعم دراسي جامعي",
-          openDate: null, deadline: "2027-01-15T23:59:59",
-          summary: "فرصة متاحة في إندونيسيا.",
-          requirements: ["استيفاء الشهادة المطلوبة."],
-          documents: ["جواز السفر", "الشهادة وكشف الدرجات"],
-          notes: "تأكد من مطابقة التاريخ مع آخر إعلان رسمي."
-        },
-        {
           id: "leicester-uk",
           title: "جامعة Leicester – بريطانيا",
-          country: "بريطانيا", type: "free", noToefl: false,
+          country: "بريطانيا", type: "partial", noToefl: false,
+          currency: "£", seatPrice: 0, serviceFee: 0, housingCost: "غير مشمول", travelIncluded: "غير شامل السفر",
           levels: ["بكالوريوس"],
-          majors: [
-            "هندسة كهربائية", "هندسة ميكانيكية", "هندسة برمجيات", "هندسة اتصالات وإلكترونيات",
-            "علوم الحاسوب", "الذكاء الاصطناعي", "علوم البيانات",
-            "طب بشري", "علوم صحية", "إدارة الأعمال", "المحاسبة والمالية", "القانون"
-          ],
+          majors: ["هندسة كهربائية", "هندسة ميكانيكية", "هندسة برمجيات", "هندسة اتصالات وإلكترونيات", "علوم الحاسوب", "الذكاء الاصطناعي", "علوم البيانات", "طب بشري", "علوم صحية", "إدارة الأعمال", "المحاسبة والمالية", "القانون"],
           coverage: "حتى 30 منحة إعفاء كامل من الرسوم — لا تشمل السكن أو المعيشة",
           openDate: null, deadline: "2027-06-04T23:59:59",
           summary: "التقديم مفتوح حتى 4 يونيو 2027.",
           requirements: ["الحصول على عرض قبول من الجامعة.", "فيديو قصير."],
           documents: ["خطاب القبول", "فيديو قصير", "الشهادات"],
           notes: "تغطي الرسوم الدراسية فقط."
-        },
-        {
-          id: "hanoi-vietnam",
-          title: "هانوي – فيتنام (بكالوريوس 4 سنوات)",
-          country: "فيتنام", type: "pending", noToefl: true,
-          levels: ["بكالوريوس"],
-          majors: [
-            "هندسة كهربائية", "هندسة ميكانيكية", "هندسة مدنية", "هندسة برمجيات",
-            "علوم الحاسوب", "تكنولوجيا المعلومات", "إدارة الأعمال", "اللغة الإنجليزية"
-          ],
-          coverage: "تقديم مباشر للجامعة — بدون ترشيح وزارة التعليم اليمنية (بدون توفل)",
-          openDate: "2027-01-01", deadline: "2027-07-31T23:59:59",
-          summary: "بكالوريوس لمدة 4 سنوات بتقديم مباشر.",
-          requirements: ["لا تشترط شهادة TOEFL."],
-          documents: ["جواز السفر", "الشهادة وكشف الدرجات"],
-          notes: "الفتح: 1 يناير 2027 | الإغلاق: 31 يوليو 2027."
         }
       ];
 
@@ -884,23 +936,14 @@
       let isAdmin = false;
       let activeServiceTab = "files";
 
-      function safeStorageGet(key) {
-        try { return localStorage.getItem(key); } catch { return null; }
-      }
-      function safeStorageSet(key, val) {
-        try { localStorage.setItem(key, val); return true; } catch { return false; }
-      }
-      function safeStorageRemove(key) {
-        try { localStorage.removeItem(key); } catch {}
-      }
+      function safeStorageGet(key) { try { return localStorage.getItem(key); } catch { return null; } }
+      function safeStorageSet(key, val) { try { localStorage.setItem(key, val); return true; } catch { return false; } }
+      function safeStorageRemove(key) { try { localStorage.removeItem(key); } catch {} }
 
       function escapeHtml(str) {
         return String(str ?? "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
       }
 
       function updateDeviceClock() {
@@ -908,19 +951,39 @@
         const dateEl = document.getElementById("liveDateText");
         const timeEl = document.getElementById("liveTimeText");
         if (!dateEl || !timeEl) return;
-        dateEl.textContent = now.toLocaleDateString("ar-EG", {
-          weekday: "long", year: "numeric", month: "long", day: "numeric"
-        });
-        timeEl.textContent = now.toLocaleTimeString("ar-EG", {
-          hour: "2-digit", minute: "2-digit", second: "2-digit"
-        });
+        dateEl.textContent = now.toLocaleDateString("ar-EG", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+        timeEl.textContent = now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
       }
+
+      function formatPricingText(item) {
+        const cur = item.currency || "$";
+        const parts = [];
+        if (Number(item.seatPrice) > 0) parts.push(`الرسوم/المقعد: ${item.seatPrice} ${cur}`);
+        if (Number(item.serviceFee) > 0) parts.push(`الخدمة/التقديم: ${item.serviceFee} ${cur}`);
+        if (item.housingCost) parts.push(`السكن: ${item.housingCost}`);
+        if (item.travelIncluded && item.travelIncluded !== "غير محدد") parts.push(`السفر: ${item.travelIncluded}`);
+        return parts.length ? parts.join(" | ") : "";
+      }
+
+      window.toggleCustomCountry = function () {
+        const sel = document.getElementById("fCountry");
+        document.getElementById("customCountryField").style.display = sel.value === "OTHER" ? "block" : "none";
+      };
+
+      window.syncPricingHints = function () {
+        const type = document.getElementById("fType").value;
+        const priceEl = document.getElementById("fSeatPrice");
+        const travelEl = document.getElementById("fTravelIncluded");
+        if (type === "free" && !document.getElementById("fEditId").value) {
+          if (!priceEl.value) priceEl.value = "0";
+        } else if (type === "language" && travelEl.value === "غير محدد") {
+          travelEl.value = "غير شامل السفر";
+        }
+      };
 
       window.enterPortal = function (gate) {
         currentPortal = gate;
-        document.querySelectorAll(".gate-btn[data-gate]").forEach(btn => {
-          btn.classList.toggle("active", btn.dataset.gate === gate);
-        });
+        document.querySelectorAll(".gate-btn[data-gate]").forEach(btn => btn.classList.toggle("active", btn.dataset.gate === gate));
 
         const catalogZone = document.getElementById("catalogZone");
         const offersSection = document.getElementById("offersSection");
@@ -932,24 +995,16 @@
         offersSection.style.display = (gate === "all" || gate === "services") ? "block" : "none";
         admissionsSection.style.display = (gate === "all" || gate === "admissions") ? "block" : "none";
 
-        if (gate === "all") {
-          title.textContent = "كل المنح والمقاعد الدراسية";
-          subText.textContent = "مرتبة تلقائياً: المفتوحة الآن والأقرب للإغلاق، ثم المنتظرة، ثم المقاعد المخفضة (والمغلقة مخفية عن الزوار).";
-        } else if (gate === "scholarships") {
-          title.textContent = "بوابة المنح الدراسية";
-          subText.textContent = "المنح المفتوحة حالياً والمنح المنتظرة للفتح مرتبة حسب الأولوية.";
-        } else if (gate === "seats") {
-          title.textContent = "بوابة المقاعد الدراسية المخفضة واللغة الصينية";
-          subText.textContent = "مقاعد الصين ومقعد جاكرتا الشامل (2,000$).";
-        } else if (gate === "services") {
-          title.textContent = "خدمات بصمة قبول";
-          subText.textContent = "تجهيز الملفات، متابعة التقديم، وتدريب المقابلات.";
-        } else if (gate === "admissions") {
-          title.textContent = "قبولاتنا";
-          subText.textContent = "نماذج من الطلاب المقبولين عبر بصمة قبول.";
-        }
+        const banners = {
+          all: ["كل المنح والمقاعد الدراسية", "مرتبة تلقائياً: المنح الكاملة والجزئية واللغة، ثم المنتظرة، ثم المقاعد المخفضة."],
+          scholarships: ["بوابة المنح الدراسية", "المنح الكاملة والجزئية والمنتظرة للفتح."],
+          seats: ["بوابة المقاعد الدراسية واللغة", "المقاعد المخفضة، برامج اللغة، والعروض المدفوعة."],
+          services: ["خدمات بصمة قبول", "تجهيز الملفات، متابعة التقديم، وتدريب المقابلات."],
+          admissions: ["قبولاتنا", "نماذج من الطلاب المقبولين عبر بصمة قبول."]
+        };
+        [title.textContent, subText.textContent] = banners[gate] || banners.all;
 
-        if (gate !== "services" && gate !== "admissions") { renderScholarships(); }
+        if (gate !== "services" && gate !== "admissions") renderScholarships();
         document.getElementById("sectionBanner").scrollIntoView({ behavior: "smooth" });
       };
 
@@ -977,15 +1032,13 @@
         const now = Date.now();
         const openMs = parseDateMs(item.openDate, false);
         const closeMs = parseDateMs(item.deadline, true);
+        const meta = TYPE_META[item.type] || TYPE_META.free;
 
-        if (openMs !== null && now < openMs) return { state: "before_open", targetMs: openMs, label: "متبقي على الفتح", badge: "بانتظار الفتح", tagClass: "pending", rank: 2 };
-        if (closeMs !== null && now >= closeMs) return { state: "closed", targetMs: closeMs, label: "مغلقة / انتهى الموعد", badge: "مغلقة", tagClass: "urgent-badge", rank: 4 };
-        if (closeMs !== null) return { state: "open_closing", targetMs: closeMs, label: "متبقي على الإغلاق", badge: "مفتوحة الآن", tagClass: "free", rank: 1 };
-        if (item.type === "pending") return { state: "pending_no_date", targetMs: null, label: "بانتظار إعلان الموعد", badge: "بانتظار الفتح", tagClass: "pending", rank: 2 };
-        return {
-          state: "open_no_deadline", targetMs: null, label: "التسجيل مفتوح (مقاعد محدودة)",
-          badge: item.type === "paid" ? "مقعد مخفض / مدفوع" : "مفتوحة الآن", tagClass: item.type, rank: item.type === "paid" ? 3 : 1
-        };
+        if (openMs !== null && now < openMs) return { state: "before_open", targetMs: openMs, label: "متبقي على الفتح", badge: "بانتظار الفتح", tagClass: "pending", rank: 4 };
+        if (closeMs !== null && now >= closeMs) return { state: "closed", targetMs: closeMs, label: "مغلقة / انتهى الموعد", badge: "مغلقة", tagClass: "urgent-badge", rank: 9 };
+        if (closeMs !== null) return { state: "open_closing", targetMs: closeMs, label: "متبقي على الإغلاق", badge: meta.label, tagClass: meta.tagClass, rank: meta.rank };
+        if (item.type === "pending") return { state: "pending_no_date", targetMs: null, label: "بانتظار إعلان الموعد", badge: "بانتظار الفتح", tagClass: "pending", rank: 4 };
+        return { state: "open_no_deadline", targetMs: null, label: "التسجيل مفتوح (مقاعد محدودة)", badge: meta.label, tagClass: meta.tagClass, rank: meta.rank };
       }
 
       function sortItemsCurrentOrder(items) {
@@ -1028,21 +1081,9 @@
         const img = document.getElementById("brandLogoImg");
         const fallback = document.getElementById("brandLogoFallback");
         const savedLogo = safeStorageGet(LOGO_KEY);
-
-        img.onerror = () => {
-          img.style.display = "none";
-          fallback.style.display = "block";
-        };
-        img.onload = () => {
-          img.style.display = "block";
-          fallback.style.display = "none";
-        };
-
-        if (savedLogo) {
-          img.src = savedLogo;
-        } else {
-          img.src = "logo.jpg";
-        }
+        img.onerror = () => { img.style.display = "none"; fallback.style.display = "block"; };
+        img.onload = () => { img.style.display = "block"; fallback.style.display = "none"; };
+        img.src = savedLogo || "logo.jpg";
       }
 
       window.handleLogoUpload = function (e) {
@@ -1050,20 +1091,13 @@
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
-          if (safeStorageSet(LOGO_KEY, reader.result)) {
-            initLogo();
-            alert("تم تحديث الشعار وحفظه بنجاح!");
-          } else {
-            alert("تعذر حفظ الشعار (قد يكون حجم الصورة كبيراً على التخزين المحلي).");
-          }
+          if (safeStorageSet(LOGO_KEY, reader.result)) { initLogo(); alert("تم تحديث الشعار وحفظه بنجاح!"); }
+          else { alert("تعذر حفظ الشعار على التخزين المحلي."); }
         };
         reader.readAsDataURL(file);
       };
 
-      window.resetLogo = function () {
-        safeStorageRemove(LOGO_KEY);
-        initLogo();
-      };
+      window.resetLogo = function () { safeStorageRemove(LOGO_KEY); initLogo(); };
 
       function loadStoredItems() {
         try {
@@ -1077,7 +1111,8 @@
       function saveStoredItems(items) { safeStorageSet(STORAGE_KEY, JSON.stringify(items)); }
 
       function buildWhatsappUrl(item) {
-        const text = `السلام عليكم، أريد الاستفسار والتقديم على: ${item.title} (${item.country}) من موقع بصمة قبول.`;
+        const pricing = formatPricingText(item);
+        const text = `السلام عليكم، أريد الاستفسار والتقديم على: ${item.title} (${item.country})${pricing ? " — " + pricing : ""} من موقع بصمة قبول.`;
         return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
       }
 
@@ -1102,16 +1137,17 @@
 
         const filtered = sortItemsCurrentOrder(all.filter(item => {
           const phase = getScholarshipPhase(item);
+          const isSeatType = item.type === "paid" || item.type === "language";
           if (!isAdmin && phase.state === "closed") return false;
-          if (currentPortal === "scholarships" && item.type === "paid") return false;
-          if (currentPortal === "seats" && item.type !== "paid") return false;
+          if (currentPortal === "scholarships" && isSeatType) return false;
+          if (currentPortal === "seats" && !isSeatType) return false;
           if (levelVal !== "all" && !(item.levels || []).includes(levelVal)) return false;
           if (!matchesMajorFilter(item.majors, majorVal)) return false;
           if (toeflVal === "no-toefl" && !item.noToefl) return false;
           if (countryVal !== "all" && item.country !== countryVal) return false;
           if (onlyClosingSoon && !getClosingAlertInfo(item).isClosingSoon) return false;
           if (searchVal) {
-            const hay = `${item.title} ${item.country} ${(item.majors || []).join(" ")} ${item.coverage}`.toLowerCase();
+            const hay = `${item.title} ${item.country} ${(item.majors || []).join(" ")} ${item.coverage} ${formatPricingText(item)}`.toLowerCase();
             if (!hay.includes(searchVal)) return false;
           }
           return true;
@@ -1127,12 +1163,10 @@
         grid.innerHTML = filtered.map(item => {
           const phase = getScholarshipPhase(item);
           const alertInfo = getClosingAlertInfo(item);
-          const typeLabel = item.type === "paid" && phase.state !== "closed" ? "مقعد مخفض / مدفوع" : phase.badge;
-          const typeTagClass = item.type === "paid" && phase.state !== "closed" ? "paid" : phase.tagClass;
           const cardAlertClass = phase.state === "closed" ? "" : (alertInfo.isUrgent ? "closing-urgent" : alertInfo.isClosingSoon ? "closing-soon" : "");
           const countdownClass = phase.state === "closed" ? "urgent-text" : (alertInfo.isUrgent ? "urgent-text" : alertInfo.isClosingSoon ? "soon-text" : phase.state === "before_open" ? "pending-text" : "");
-          const btnClass = item.type === "pending" ? "pending-btn" : item.type === "paid" ? "paid-btn" : "";
-          const majorsList = escapeHtml((item.majors || []).join("، "));
+          const btnClass = item.type === "pending" ? "pending-btn" : (item.type === "paid" || item.type === "language") ? "paid-btn" : "";
+          const pricingLine = formatPricingText(item);
           const adminActions = isAdmin
             ? `<div class="admin-card-actions">
                  <button class="btn-edit" onclick="startEditItem('${escapeHtml(item.id)}')">✏️ تعديل</button>
@@ -1144,14 +1178,15 @@
             <article class="card ${cardAlertClass}">
               <div>
                 <div>
-                  <span class="tag ${typeTagClass}">${escapeHtml(typeLabel)}</span>
+                  <span class="tag ${phase.tagClass}">${escapeHtml(phase.badge)}</span>
                   ${alertInfo.isClosingSoon ? `<span class="tag ${alertInfo.isUrgent ? "urgent-badge" : "soon-badge"}">⏳ ${alertInfo.days} أيام</span>` : ""}
                   ${item.noToefl ? `<span class="tag no-toefl">بدون TOEFL</span>` : ""}
                 </div>
                 <h3>${escapeHtml(item.title)}</h3>
                 <p class="meta"><strong>الدولة:</strong> ${escapeHtml(item.country)} | <strong>المراحل:</strong> ${escapeHtml((item.levels || []).join("، "))}</p>
-                <p class="meta"><strong>التمويل/التكاليف:</strong> ${escapeHtml(item.coverage)}</p>
-                <div class="majors-preview"><strong>التخصصات المتاحة:</strong> ${majorsList}</div>
+                <p class="meta"><strong>التمويل/التفاصيل:</strong> ${escapeHtml(item.coverage)}</p>
+                ${pricingLine ? `<div class="price-box">💰 ${escapeHtml(pricingLine)}</div>` : ""}
+                <div class="majors-preview"><strong>التخصصات المتاحة:</strong> ${escapeHtml((item.majors || []).join("، "))}</div>
                 <div class="countdown ${countdownClass}" data-id="${escapeHtml(item.id)}">${escapeHtml(formatCountdown(item))}</div>
               </div>
               <div>
@@ -1169,9 +1204,7 @@
       window.switchServiceTab = function (key) {
         activeServiceTab = SERVICE_DETAILS[key] ? key : "files";
         const data = SERVICE_DETAILS[activeServiceTab];
-        document.querySelectorAll(".service-tab-btn").forEach(btn => {
-          btn.classList.toggle("active", btn.dataset.service === activeServiceTab);
-        });
+        document.querySelectorAll(".service-tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.service === activeServiceTab));
         const panel = document.getElementById("servicePanel");
         if (!panel) return;
         panel.innerHTML = `
@@ -1217,7 +1250,6 @@
             </div>
           `;
         }).join("");
-
         document.getElementById("admissionsGrid").innerHTML = cardsHtml;
         document.getElementById("admissionsModalGrid").innerHTML = cardsHtml;
 
@@ -1254,10 +1286,7 @@
         renderAdmissions();
       };
 
-      window.openAdmissionsModal = function () {
-        renderAdmissions();
-        document.getElementById("admissionsModal").classList.add("open");
-      };
+      window.openAdmissionsModal = function () { renderAdmissions(); document.getElementById("admissionsModal").classList.add("open"); };
 
       window.openDetails = function (id) {
         const item = loadStoredItems().find(s => s.id === id);
@@ -1267,6 +1296,8 @@
         document.getElementById("modalTag").textContent = phase.badge;
         document.getElementById("modalTitle").textContent = item.title;
         document.getElementById("modalSummary").textContent = item.summary;
+        const priceLine = formatPricingText(item);
+        document.getElementById("modalPriceSummary").textContent = priceLine ? `التكاليف والأسعار: ${priceLine}` : "";
         const openTxt = item.openDate ? `الفتح: ${item.openDate}` : "الفتح: غير محدد";
         const closeTxt = item.deadline ? `الإغلاق: ${item.deadline.slice(0, 10)}` : "الإغلاق: غير محدد";
         document.getElementById("modalDates").textContent = `${openTxt} | ${closeTxt}`;
@@ -1293,6 +1324,7 @@
           document.getElementById("adminLoginView").style.display = "none";
           document.getElementById("adminPanelView").style.display = "block";
           switchAdminTab("add");
+          syncPricingHints();
           renderScholarships();
           renderAdmissions();
         } else { alert("الرمز السري غير صحيح!"); }
@@ -1320,7 +1352,8 @@
         isAdmin = false;
         document.getElementById("fEditId").value = "";
         document.getElementById("addItemForm").reset();
-        document.getElementById("submitItemBtn").textContent = "+ حفظ ونشر المنحة / المقعد";
+        document.getElementById("customCountryField").style.display = "none";
+        document.getElementById("submitItemBtn").textContent = "+ حفظ ونشر الفرصة / المقعد";
         document.getElementById("adminLoginView").style.display = "block";
         document.getElementById("adminPanelView").style.display = "none";
         document.getElementById("adminPinInput").value = "";
@@ -1334,9 +1367,26 @@
         switchAdminTab("add");
         document.getElementById("fEditId").value = item.id;
         document.getElementById("fTitle").value = item.title;
-        document.getElementById("fCountry").value = item.country;
-        document.getElementById("fType").value = item.type;
-        document.getElementById("fCoverage").value = item.coverage;
+        document.getElementById("fType").value = TYPE_META[item.type] ? item.type : "free";
+
+        const countrySel = document.getElementById("fCountry");
+        const hasOption = [...countrySel.options].some(o => o.value === item.country && o.value !== "OTHER");
+        if (hasOption) {
+          countrySel.value = item.country;
+          document.getElementById("customCountryField").style.display = "none";
+          document.getElementById("fCountryCustom").value = "";
+        } else {
+          countrySel.value = "OTHER";
+          document.getElementById("customCountryField").style.display = "block";
+          document.getElementById("fCountryCustom").value = item.country || "";
+        }
+
+        document.getElementById("fCurrency").value = item.currency || "$";
+        document.getElementById("fSeatPrice").value = item.seatPrice ?? "";
+        document.getElementById("fServiceFee").value = item.serviceFee ?? "";
+        document.getElementById("fHousingCost").value = item.housingCost || "";
+        document.getElementById("fTravelIncluded").value = item.travelIncluded || "غير محدد";
+        document.getElementById("fCoverage").value = item.coverage || "";
         document.getElementById("fOpenDate").value = item.openDate || "";
         document.getElementById("fCloseDate").value = item.deadline ? item.deadline.slice(0, 10) : "";
         document.querySelectorAll(".lvl-chk").forEach(c => { c.checked = (item.levels || []).includes(c.value); });
@@ -1350,6 +1400,10 @@
       window.saveItemForm = function (e) {
         e.preventDefault();
         const editId = document.getElementById("fEditId").value;
+        const countrySel = document.getElementById("fCountry").value;
+        const country = countrySel === "OTHER"
+          ? (document.getElementById("fCountryCustom").value.trim() || "دولة أخرى")
+          : countrySel;
         const openDate = document.getElementById("fOpenDate").value || null;
         const closeDate = document.getElementById("fCloseDate").value;
         const items = loadStoredItems();
@@ -1357,8 +1411,13 @@
         const payload = {
           id: editId || ("custom-" + Date.now()),
           title: document.getElementById("fTitle").value.trim(),
-          country: document.getElementById("fCountry").value.trim(),
+          country,
           type: document.getElementById("fType").value,
+          currency: document.getElementById("fCurrency").value,
+          seatPrice: Number(document.getElementById("fSeatPrice").value || 0),
+          serviceFee: Number(document.getElementById("fServiceFee").value || 0),
+          housingCost: document.getElementById("fHousingCost").value.trim(),
+          travelIncluded: document.getElementById("fTravelIncluded").value,
           coverage: document.getElementById("fCoverage").value.trim(),
           openDate,
           deadline: closeDate ? closeDate + "T23:59:59" : null,
@@ -1379,7 +1438,8 @@
         saveStoredItems(items);
         document.getElementById("fEditId").value = "";
         e.target.reset();
-        document.getElementById("submitItemBtn").textContent = "+ حفظ ونشر المنحة / المقعد";
+        document.getElementById("customCountryField").style.display = "none";
+        document.getElementById("submitItemBtn").textContent = "+ حفظ ونشر الفرصة / المقعد";
         closeModal("adminModal");
         renderScholarships();
         alert("تم الحفظ والنشر بنجاح!");
