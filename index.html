@@ -150,7 +150,6 @@
       color: #f8f5ec; border-color: var(--accent-bright);
       box-shadow: 0 10px 22px rgba(13, 32, 74, 0.2);
     }
-    .gate-btn.edit-pill { background: var(--accent-soft); border-color: var(--accent); color: var(--navy); }
 
     .container { max-width: 1080px; margin: 0 auto; padding: 22px 16px 44px; }
 
@@ -300,12 +299,6 @@
     .admission-card strong { color: var(--navy); font-size: 0.98rem; display: block; }
     .admission-meta { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
 
-    .admin-btn-bar { text-align: center; margin-top: 28px; }
-    .admin-trigger {
-      background: var(--navy); color: #f8f5ec; border: 1.5px solid var(--accent-bright);
-      padding: 10px 20px; border-radius: 999px; font-weight: 800; cursor: pointer;
-    }
-
     .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
     .admin-tab {
       border: 1px solid var(--border); background: var(--bg); color: var(--navy);
@@ -375,6 +368,30 @@
 
     footer { text-align: center; padding: 20px 16px 26px; color: var(--muted); font-size: 0.9rem; }
 
+    /* نقطة إدارة مخفية صغيرة جداً في أسفل اليسار */
+    .stealth-admin-dot {
+      position: fixed;
+      left: 10px;
+      bottom: 10px;
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background: rgba(184, 139, 42, 0.22);
+      cursor: pointer;
+      z-index: 900;
+      opacity: 0.35;
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+    .stealth-admin-dot:hover,
+    .stealth-admin-dot:focus-visible {
+      opacity: 0.9;
+      transform: scale(1.35);
+      background: var(--accent-bright);
+      outline: none;
+    }
+
     [class*="netlify-badge"], [id*="netlify-badge"], .powered-by-netlify {
       display: none !important;
     }
@@ -432,7 +449,6 @@
       <button type="button" class="gate-btn" data-gate="seats" onclick="enterPortal('seats')">💺 المقاعد واللغة</button>
       <button type="button" class="gate-btn" data-gate="services" onclick="enterPortal('services')">🛠️ الخدمات</button>
       <button type="button" class="gate-btn" data-gate="admissions" onclick="enterPortal('admissions')">🏆 قبولاتنا</button>
-      <button type="button" class="gate-btn edit-pill" onclick="openAdminModal()">🔒 الإدارة</button>
     </nav>
   </header>
 
@@ -592,10 +608,6 @@
         </div>
         <div id="admissionsGrid" class="admissions-grid"></div>
       </section>
-    </div>
-
-    <div class="admin-btn-bar">
-      <button class="admin-trigger" onclick="openAdminModal()">🔒 تعديل وإدارة المحتوى (برمز)</button>
     </div>
   </main>
 
@@ -816,6 +828,8 @@
   </div>
 
   <footer>بصمة قبول طريقك للوصول للتقديم على المنح الدراسية — واتساب: 967782026825+</footer>
+
+  <button type="button" class="stealth-admin-dot" aria-label="بصمة قبول" title="بصمة قبول" onclick="openAdminModal()"></button>
 
   <script>
     const WHATSAPP = "967782026825";
@@ -1585,6 +1599,13 @@
     }
 
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && String(e.key).toLowerCase() === "a") {
+        e.preventDefault();
+        openAdminModal();
+      }
+    });
 
     window.addEventListener("scroll", () => {
       const doc = document.documentElement;
